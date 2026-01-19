@@ -1,0 +1,463 @@
+/* Soulsborne Theme - Dark and Epic */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cinzel', 'Georgia', serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+  position: relative;
+  padding: 2rem;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+/* Animated fog background */
+.background-fog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(74, 144, 226, 0.05) 0%, transparent 50%);
+  animation: fogDrift 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fogDrift {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 3.5rem;
+  color: #D4AF37;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5),
+               0 0 40px rgba(212, 175, 55, 0.3);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.2rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #a0a0a0;
+  letter-spacing: 0.1rem;
+}
+
+/* Cards */
+.card {
+  background: rgba(20, 20, 20, 0.9);
+  border: 2px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8),
+              inset 0 0 20px rgba(212, 175, 55, 0.05);
+  position: relative;
+  z-index: 1;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 8px;
+  padding: 2px;
+  background: linear-gradient(45deg, #D4AF37, #4A90E2);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.3;
+  pointer-events: none; /* CRITICAL FIX: Allow clicks to pass through */
+}
+
+.card-title {
+  font-size: 1.8rem;
+  color: #D4AF37;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 0.1rem;
+}
+
+/* Buttons */
+.btn {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  color: #e0e0e0;
+  border: 2px solid #4a4a4a;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  border-color: #D4AF37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #b8941f 100%);
+  color: #1a1a1a;
+  border-color: #D4AF37;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #8B0000 0%, #5a0000 100%);
+  border-color: #8B0000;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs */
+.input {
+  background: rgba(30, 30, 30, 0.8);
+  border: 2px solid #4a4a4a;
+  color: #e0e0e0;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  width: 100%;
+  font-family: 'Courier New', monospace;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  letter-spacing: 0.05rem;
+}
+
+/* Wallet Status */
+.wallet-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.wallet-card {
+  flex: 1;
+  background: rgba(30, 30, 30, 0.6);
+  border: 2px solid #3a3a3a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.wallet-connected {
+  border-color: #4A90E2;
+  background: rgba(74, 144, 226, 0.05);
+}
+
+.wallet-name {
+  font-size: 1.2rem;
+  color: #D4AF37;
+  margin-bottom: 0.5rem;
+}
+
+.wallet-address {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #808080;
+  word-break: break-all;
+}
+
+/* Fog Wall Animation */
+.fog-wall-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.3) 0%, rgba(10, 10, 10, 0.95) 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.fog-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fog-particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: fogFloat 4s ease-in-out infinite;
+}
+
+@keyframes fogFloat {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-30px) translateX(20px); opacity: 0.6; }
+}
+
+.fog-wall-text {
+  font-size: 3rem;
+  color: #D4AF37;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+  letter-spacing: 0.2rem;
+  z-index: 10;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Bonfire Tracker */
+.bonfire-tracker {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 2rem 0;
+  padding: 2rem;
+  position: relative;
+}
+
+.bonfire-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.bonfire-icon {
+  font-size: 3rem;
+  filter: grayscale(100%);
+  opacity: 0.3;
+  transition: all 0.5s ease;
+}
+
+.bonfire-icon.lit {
+  filter: grayscale(0%);
+  opacity: 1;
+  animation: fireGlow 2s ease-in-out infinite;
+}
+
+@keyframes fireGlow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 10px #D4AF37); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 20px #D4AF37); }
+}
+
+.bonfire-label {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #808080;
+  text-align: center;
+}
+
+.bonfire-label.active {
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.bonfire-connector {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #4a4a4a 50%, transparent 100%);
+  z-index: 0;
+}
+
+/* YOU DIED screen */
+.you-died {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.you-died-text {
+  font-size: 5rem;
+  color: #8B0000;
+  text-shadow: 0 0 40px rgba(139, 0, 0, 0.8);
+  letter-spacing: 0.5rem;
+  animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Message Appraisals */
+.message-feed {
+  max-width: 400px;
+  margin: 2rem auto;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.message-item {
+  background: rgba(30, 30, 30, 0.6);
+  border-left: 3px solid #D4AF37;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.message-text {
+  color: #e0e0e0;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.message-meta {
+  font-size: 0.8rem;
+  color: #808080;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 2rem;
+  color: #606060;
+  border-top: 1px solid #2a2a2a;
+}
+
+.hint {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  color: #D4AF37;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  
+  .wallet-status {
+    flex-direction: column;
+  }
+  
+  .bonfire-tracker {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .bonfire-connector {
+    display: none;
+  }
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  border-top-color: #D4AF37;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
